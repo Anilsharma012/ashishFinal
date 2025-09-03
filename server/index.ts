@@ -692,6 +692,7 @@ export function createServer() {
 
   // FCM topic subscribe (optional, requires Firebase admin env)
   app.post('/api/notifications/subscribe', subscribeToTopic);
+  app.get('/api/notifications/unread-count', authenticateToken, getUnreadNotificationsCount);
 
   // Dynamic ads.txt (configured via env ADSENSE_PUB_ID)
   app.get('/ads.txt', (req, res) => {
