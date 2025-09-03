@@ -132,7 +132,10 @@ export default function AdminSettings() {
   }, [token]);
 
   const fetchSettings = async () => {
-    if (!token) { setLoading(false); return; }
+    if (!token) {
+      setLoading(false);
+      return;
+    }
 
     try {
       setLoading(true);
@@ -185,7 +188,9 @@ export default function AdminSettings() {
       });
 
       if (!phonePeResponse.ok) {
-        throw new Error(`Failed to save PhonePe settings: ${phonePeResponse.status}`);
+        throw new Error(
+          `Failed to save PhonePe settings: ${phonePeResponse.status}`,
+        );
       }
 
       const phonePeData = await phonePeResponse.json();

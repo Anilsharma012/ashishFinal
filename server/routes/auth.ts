@@ -8,19 +8,18 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import { sendWelcomeNotification } from "./notifications";
 import twilio from "twilio";
-          // <- tumhare DB helper ka path
-import { getAdmin } from "../firebaseAdmin";    // <- new file
+// <- tumhare DB helper ka path
+import { getAdmin } from "../firebaseAdmin"; // <- new file
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
 const SALT_ROUNDS = 10;
 const TWILIO_ACCOUNT_SID = process.env.TWILIO_ACCOUNT_SID || "";
 const TWILIO_AUTH_TOKEN = process.env.TWILIO_AUTH_TOKEN || "";
 const TWILIO_VERIFY_SERVICE_SID = process.env.TWILIO_VERIFY_SERVICE_SID || "";
-const twilioClient = (TWILIO_ACCOUNT_SID && TWILIO_AUTH_TOKEN)
-  ? twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
-  : null;
-
-
+const twilioClient =
+  TWILIO_ACCOUNT_SID && TWILIO_AUTH_TOKEN
+    ? twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
+    : null;
 
 // Register new user (seller, agent, or buyer)
 export const registerUser: RequestHandler = async (req, res) => {
@@ -29,7 +28,7 @@ export const registerUser: RequestHandler = async (req, res) => {
       body: req.body,
       headers: req.headers,
       method: req.method,
-      url: req.url
+      url: req.url,
     });
 
     const db = getDatabase();
@@ -52,11 +51,12 @@ export const registerUser: RequestHandler = async (req, res) => {
         email: !!email,
         phone: !!phone,
         password: !!password,
-        userType: !!userType
+        userType: !!userType,
       });
       return res.status(400).json({
         success: false,
-        error: "Missing required fields: name, email, phone, password, and userType are required",
+        error:
+          "Missing required fields: name, email, phone, password, and userType are required",
       });
     }
 
@@ -99,7 +99,7 @@ export const registerUser: RequestHandler = async (req, res) => {
     if (existingUser) {
       console.log("❌ User already exists:", {
         email: existingUser.email,
-        phone: existingUser.phone
+        phone: existingUser.phone,
       });
       return res.status(400).json({
         success: false,
@@ -117,7 +117,7 @@ export const registerUser: RequestHandler = async (req, res) => {
     // Create user object
     // Generate email verification token
     console.log("🎫 Generating email verification token...");
-    const emailVerificationToken = crypto.randomBytes(32).toString('hex');
+    const emailVerificationToken = crypto.randomBytes(32).toString("hex");
     const emailVerificationExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
     console.log("✅ Email verification token generated");
 
@@ -161,9 +161,16 @@ export const registerUser: RequestHandler = async (req, res) => {
 
     // Send welcome notification to new user
     try {
-      await sendWelcomeNotification(result.insertedId.toString(), name, userType);
+      await sendWelcomeNotification(
+        result.insertedId.toString(),
+        name,
+        userType,
+      );
     } catch (notificationError) {
-      console.warn("⚠️ Failed to send welcome notification:", notificationError);
+      console.warn(
+        "⚠️ Failed to send welcome notification:",
+        notificationError,
+      );
       // Don't fail registration if notification fails
     }
 
@@ -181,10 +188,14 @@ export const registerUser: RequestHandler = async (req, res) => {
     console.log("✅ JWT token generated");
 
     // For demo purposes, log the verification link
-    const verificationLink = `${process.env.BASE_URL || 'http://localhost:8080'}/api/auth/verify-email?token=${emailVerificationToken}`;
+    const verificationLink = `${process.env.BASE_URL || "http://localhost:8080"}/api/auth/verify-email?token=${emailVerificationToken}`;
     console.log(`Email verification link for ${email}: ${verificationLink}`);
 
-    const response: ApiResponse<{ token: string; user: any; verificationLink?: string }> = {
+    const response: ApiResponse<{
+      token: string;
+      user: any;
+      verificationLink?: string;
+    }> = {
       success: true,
       data: {
         token,
@@ -198,7 +209,8 @@ export const registerUser: RequestHandler = async (req, res) => {
         },
         verificationLink, // Include in response for demo
       },
-      message: "User registered successfully. Please check your email to verify your account.",
+      message:
+        "User registered successfully. Please check your email to verify your account.",
     };
 
     console.log("📤 Sending successful registration response");
@@ -209,11 +221,11 @@ export const registerUser: RequestHandler = async (req, res) => {
       stack: error.stack,
       name: error.name,
       code: error.code,
-      details: error
+      details: error,
     });
 
     // Check for specific error types
-    if (error.name === 'ValidationError') {
+    if (error.name === "ValidationError") {
       return res.status(400).json({
         success: false,
         error: `Validation error: ${error.message}`,
@@ -227,7 +239,7 @@ export const registerUser: RequestHandler = async (req, res) => {
       });
     }
 
-    if (error.name === 'MongoError' || error.name === 'MongoServerError') {
+    if (error.name === "MongoError" || error.name === "MongoServerError") {
       return res.status(500).json({
         success: false,
         error: `Database error: ${error.message}`,
@@ -297,10 +309,10 @@ export const loginUser: RequestHandler = async (req, res) => {
       {
         $set: {
           lastLogin: new Date(),
-          updatedAt: new Date()
+          updatedAt: new Date(),
         },
-        $unset: user.isFirstLogin ? { isFirstLogin: 1 } : {}
-      }
+        $unset: user.isFirstLogin ? { isFirstLogin: 1 } : {},
+      },
     );
 
     // Generate JWT token with role information
@@ -336,11 +348,17 @@ export const loginUser: RequestHandler = async (req, res) => {
         super_admin: { displayName: "Super Admin", color: "purple" },
         content_manager: { displayName: "Content Manager", color: "blue" },
         sales_manager: { displayName: "Sales Manager", color: "green" },
-        support_executive: { displayName: "Support Executive", color: "orange" },
+        support_executive: {
+          displayName: "Support Executive",
+          color: "orange",
+        },
         admin: { displayName: "Admin", color: "gray" },
       };
 
-      userResponse.roleInfo = roleInfo[user.role] || { displayName: user.role, color: "gray" };
+      userResponse.roleInfo = roleInfo[user.role] || {
+        displayName: user.role,
+        color: "gray",
+      };
     }
 
     const response: ApiResponse<{ token: string; user: any }> = {
@@ -349,7 +367,9 @@ export const loginUser: RequestHandler = async (req, res) => {
         token,
         user: userResponse,
       },
-      message: user.isFirstLogin ? "First login successful - please change your password" : "Login successful",
+      message: user.isFirstLogin
+        ? "First login successful - please change your password"
+        : "Login successful",
     };
 
     res.json(response);
@@ -367,7 +387,9 @@ export const sendOTP: RequestHandler = async (req, res) => {
   try {
     const { phone } = req.body;
     if (!phone) {
-      return res.status(400).json({ success: false, error: "Phone number is required" });
+      return res
+        .status(400)
+        .json({ success: false, error: "Phone number is required" });
     }
 
     const to = toE164(phone);
@@ -379,9 +401,14 @@ export const sendOTP: RequestHandler = async (req, res) => {
         .verifications.create({ to, channel: "sms" });
 
       if (verification.status === "pending") {
-        return res.json({ success: true, data: { message: "OTP sent successfully" } });
+        return res.json({
+          success: true,
+          data: { message: "OTP sent successfully" },
+        });
       }
-      return res.status(500).json({ success: false, error: "Failed to send OTP" });
+      return res
+        .status(500)
+        .json({ success: false, error: "Failed to send OTP" });
     }
 
     // ---- Fallback (random OTP saved in DB) ----
@@ -397,26 +424,37 @@ export const sendOTP: RequestHandler = async (req, res) => {
 
     // Try emailing OTP as well when email is known
     try {
-      const toEmail = req.body.email || (await db.collection('users').findOne({ phone }, { projection: { email: 1 } }))?.email;
+      const toEmail =
+        req.body.email ||
+        (
+          await db
+            .collection("users")
+            .findOne({ phone }, { projection: { email: 1 } })
+        )?.email;
       if (toEmail) {
-        const { sendEmail } = await import('../utils/mailer');
+        const { sendEmail } = await import("../utils/mailer");
         await sendEmail(
           toEmail,
-          'Your OTP Code - dalon',
-          `<p>Your OTP is <strong>${otp}</strong>. It is valid for 10 minutes.</p>`
+          "Your OTP Code - dalon",
+          `<p>Your OTP is <strong>${otp}</strong>. It is valid for 10 minutes.</p>`,
         );
       }
     } catch (e) {
-      console.warn('OTP email send failed (non-fatal)');
+      console.warn("OTP email send failed (non-fatal)");
     }
 
     // TODO: integrate SMS gateway (MSG91/Textlocal etc.) here
     console.log(`OTP (fallback) for ${phone}: ${otp}`);
 
-    return res.json({ success: true, data: { message: "OTP sent successfully" } });
+    return res.json({
+      success: true,
+      data: { message: "OTP sent successfully" },
+    });
   } catch (error) {
     console.error("Error sending OTP:", error);
-    return res.status(500).json({ success: false, error: "Failed to send OTP" });
+    return res
+      .status(500)
+      .json({ success: false, error: "Failed to send OTP" });
   }
 };
 
@@ -425,7 +463,9 @@ export const verifyOTP: RequestHandler = async (req, res) => {
   try {
     const { phone, otp } = req.body;
     if (!phone || !otp) {
-      return res.status(400).json({ success: false, error: "Phone number and OTP are required" });
+      return res
+        .status(400)
+        .json({ success: false, error: "Phone number and OTP are required" });
     }
 
     const db = getDatabase();
@@ -438,7 +478,9 @@ export const verifyOTP: RequestHandler = async (req, res) => {
         .verificationChecks.create({ to, code: otp });
 
       if (check.status !== "approved") {
-        return res.status(400).json({ success: false, error: "Invalid or expired OTP" });
+        return res
+          .status(400)
+          .json({ success: false, error: "Invalid or expired OTP" });
       }
       // approved -> proceed to user lookup/create (existing code niche as-is)
     } else {
@@ -449,7 +491,9 @@ export const verifyOTP: RequestHandler = async (req, res) => {
         expiresAt: { $gt: new Date() },
       });
       if (!otpRecord) {
-        return res.status(400).json({ success: false, error: "Invalid or expired OTP" });
+        return res
+          .status(400)
+          .json({ success: false, error: "Invalid or expired OTP" });
       }
       await db.collection("otps").deleteOne({ _id: otpRecord._id });
     }
@@ -545,14 +589,20 @@ export const updateUserProfile: RequestHandler = async (req, res) => {
 export const googleAuth: RequestHandler = async (req, res) => {
   try {
     const { idToken, userType } = req.body;
-    if (!idToken) return res.status(400).json({ success:false, error:"Missing idToken" });
+    if (!idToken)
+      return res.status(400).json({ success: false, error: "Missing idToken" });
 
     // --- TEMP DEBUG: token payload print ---
     try {
       const payloadB64 = idToken.split(".")[1];
-      const payload = JSON.parse(Buffer.from(payloadB64, "base64").toString("utf8"));
+      const payload = JSON.parse(
+        Buffer.from(payloadB64, "base64").toString("utf8"),
+      );
       console.log("IDTOKEN payload:", {
-        aud: payload.aud, iss: payload.iss, sub: payload.sub, email: payload.email,
+        aud: payload.aud,
+        iss: payload.iss,
+        sub: payload.sub,
+        email: payload.email,
       });
     } catch {}
 
@@ -567,23 +617,38 @@ export const googleAuth: RequestHandler = async (req, res) => {
     let user = await db.collection("users").findOne({ email });
     if (!user) {
       const ins = await db.collection("users").insertOne({
-        email, name, userType: userType || "buyer", createdAt: new Date(),
+        email,
+        name,
+        userType: userType || "buyer",
+        createdAt: new Date(),
       });
-      user = { _id: ins.insertedId, email, name, userType: userType || "buyer" };
+      user = {
+        _id: ins.insertedId,
+        email,
+        name,
+        userType: userType || "buyer",
+      };
     }
 
     const token = jwt.sign(
       { uid: String(user._id), userType: user.userType },
       process.env.JWT_SECRET || "change-me",
-      { expiresIn: "7d" }
+      { expiresIn: "7d" },
     );
 
-    return res.json({ success:true, data:{ token, user }, message:"Google authentication successful" });
+    return res.json({
+      success: true,
+      data: { token, user },
+      message: "Google authentication successful",
+    });
   } catch (err: any) {
-    console.error("googleAuth verify error:",
-      err?.errorInfo?.code || err?.code || err?.message, err?.errorInfo || err);
+    console.error(
+      "googleAuth verify error:",
+      err?.errorInfo?.code || err?.code || err?.message,
+      err?.errorInfo || err,
+    );
     return res.status(401).json({
-      success:false,
+      success: false,
       error: err?.errorInfo?.code || err?.code || "Invalid Google user data",
     });
   }

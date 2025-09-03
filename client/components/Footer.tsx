@@ -405,9 +405,14 @@ export default function Footer() {
             try {
               const footer = siteSettings.data.footer || {};
               setFooterSettings((prev) => ({ ...prev, ...footer }));
-              setLastUpdated(siteSettings.data.updatedAt || new Date().toISOString());
+              setLastUpdated(
+                siteSettings.data.updatedAt || new Date().toISOString(),
+              );
             } catch (stateError) {
-              console.warn("❌ Error applying site settings:", stateError?.message);
+              console.warn(
+                "❌ Error applying site settings:",
+                stateError?.message,
+              );
             }
           }
 

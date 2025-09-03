@@ -66,9 +66,10 @@ export default function PageUpdateNotification() {
     notification: Omit<Notification, "id" | "timestamp">,
   ) => {
     const newNotification: Notification = {
-      id: (typeof crypto !== 'undefined' && 'randomUUID' in crypto)
-        ? (crypto as any).randomUUID()
-        : `${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
+      id:
+        typeof crypto !== "undefined" && "randomUUID" in crypto
+          ? (crypto as any).randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       timestamp: new Date(),
       ...notification,
     };

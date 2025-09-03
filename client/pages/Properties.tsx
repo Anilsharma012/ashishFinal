@@ -41,7 +41,10 @@ export default function Properties() {
         setProperties([]);
       }
     } catch (error) {
-      console.error("Error fetching properties:", (error as any)?.message || error);
+      console.error(
+        "Error fetching properties:",
+        (error as any)?.message || error,
+      );
       setProperties([]);
     } finally {
       setLoading(false);

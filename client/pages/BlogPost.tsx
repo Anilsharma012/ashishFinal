@@ -27,8 +27,10 @@ export default function BlogPost() {
         const res = await fetch(`/api/blog/${slug}`);
         const data = await res.json();
         if (data.success) setPost(data.data as BlogPostFull);
-      } catch {}
-      finally { setLoading(false); }
+      } catch {
+      } finally {
+        setLoading(false);
+      }
     };
     fetchPost();
   }, [slug]);
@@ -42,7 +44,11 @@ export default function BlogPost() {
     if (post.featuredImage) setOGTag("og:image", post.featuredImage);
     setOGTag("og:type", "article");
     setOGTag("og:url", window.location.href);
-    if (post.publishedAt) setMetaTag("article:published_time", new Date(post.publishedAt).toISOString());
+    if (post.publishedAt)
+      setMetaTag(
+        "article:published_time",
+        new Date(post.publishedAt).toISOString(),
+      );
   }, [post]);
 
   if (loading) {
@@ -75,13 +81,25 @@ export default function BlogPost() {
       <Header />
       <article className="p-4 max-w-3xl mx-auto bg-white rounded-lg shadow mt-4">
         {post.featuredImage && (
-          <img src={post.featuredImage} alt={post.title} loading="lazy" decoding="async" className="w-full h-64 object-cover rounded mb-4" />
+          <img
+            src={post.featuredImage}
+            alt={post.title}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-64 object-cover rounded mb-4"
+          />
         )}
         <h1 className="text-3xl font-bold mb-2">{post.title}</h1>
         <div className="text-sm text-gray-500 mb-6">
-          {(post.category || "General")} • {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : ""}
+          {post.category || "General"} •{" "}
+          {post.publishedAt
+            ? new Date(post.publishedAt).toLocaleDateString()
+            : ""}
         </div>
-        <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: post.content }} />
+        <div
+          className="prose max-w-none"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
       </article>
       <BottomNavigation />
     </div>
@@ -89,7 +107,9 @@ export default function BlogPost() {
 }
 
 function setMetaTag(name: string, content: string) {
-  let tag = document.querySelector(`meta[name='${name}']`) as HTMLMetaElement | null;
+  let tag = document.querySelector(
+    `meta[name='${name}']`,
+  ) as HTMLMetaElement | null;
   if (!tag) {
     tag = document.createElement("meta");
     tag.setAttribute("name", name);
@@ -99,7 +119,9 @@ function setMetaTag(name: string, content: string) {
 }
 
 function setOGTag(property: string, content: string) {
-  let tag = document.querySelector(`meta[property='${property}']`) as HTMLMetaElement | null;
+  let tag = document.querySelector(
+    `meta[property='${property}']`,
+  ) as HTMLMetaElement | null;
   if (!tag) {
     tag = document.createElement("meta");
     tag.setAttribute("property", property);

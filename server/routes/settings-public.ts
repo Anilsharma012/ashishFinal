@@ -32,7 +32,10 @@ export const getPublicSettings: RequestHandler = async (req, res) => {
           phone: general.contactPhone,
           address: general.address,
         },
-        updatedAt: (footer && footer.updatedAt) || (admin && (admin as any).updatedAt) || new Date().toISOString(),
+        updatedAt:
+          (footer && footer.updatedAt) ||
+          (admin && (admin as any).updatedAt) ||
+          new Date().toISOString(),
       },
     };
 

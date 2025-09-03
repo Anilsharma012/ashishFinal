@@ -176,8 +176,18 @@ export default function Header() {
       {/* Action Buttons Row + Primary Category Buttons */}
       <div className="flex items-center justify-between px-4 pb-3">
         <div className="flex space-x-2">
-          <a href="/maps" className="px-3 py-1.5 bg-white text-[#C70000] rounded-md text-sm font-semibold hover:bg-red-50">MAPS</a>
-          <a href="/new-projects" className="px-3 py-1.5 bg-white text-[#C70000] rounded-md text-sm font-semibold hover:bg-red-50">NEW PROJECTS</a>
+          <a
+            href="/maps"
+            className="px-3 py-1.5 bg-white text-[#C70000] rounded-md text-sm font-semibold hover:bg-red-50"
+          >
+            MAPS
+          </a>
+          <a
+            href="/new-projects"
+            className="px-3 py-1.5 bg-white text-[#C70000] rounded-md text-sm font-semibold hover:bg-red-50"
+          >
+            NEW PROJECTS
+          </a>
         </div>
         <div className="flex space-x-4">
           <button className="p-2 bg-white bg-opacity-20 rounded-lg">

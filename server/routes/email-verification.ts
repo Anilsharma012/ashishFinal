@@ -53,14 +53,16 @@ export const sendEmailVerification: RequestHandler = async (req, res) => {
     const verificationLink = `${req.protocol}://${req.get("host")}/api/auth/verify-email?token=${verificationToken}`;
 
     try {
-      const { sendEmail } = await import('../utils/mailer');
+      const { sendEmail } = await import("../utils/mailer");
       await sendEmail(
         email,
-        'Verify your email - Ashish Properties',
+        "Verify your email - Ashish Properties",
         `<p>Welcome to Ashish Properties (dalon).</p><p>Please verify your email by clicking the link below:</p><p><a href="${verificationLink}">Verify Email</a></p><p>This link expires in 24 hours.</p>`,
       );
     } catch (e) {
-      console.warn('Email send failed, returning link in response for fallback');
+      console.warn(
+        "Email send failed, returning link in response for fallback",
+      );
     }
 
     const response: ApiResponse<{ verificationLink: string }> = {
@@ -229,14 +231,16 @@ export const resendEmailVerification: RequestHandler = async (req, res) => {
     const verificationLink = `${req.protocol}://${req.get("host")}/api/auth/verify-email?token=${verificationToken}`;
 
     try {
-      const { sendEmail } = await import('../utils/mailer');
+      const { sendEmail } = await import("../utils/mailer");
       await sendEmail(
         user.email,
-        'Verify your email - Ashish Properties',
+        "Verify your email - Ashish Properties",
         `<p>Please verify your email by clicking the link below:</p><p><a href="${verificationLink}">Verify Email</a></p>`,
       );
     } catch (e) {
-      console.warn('Resend verification email failed, returning link as fallback');
+      console.warn(
+        "Resend verification email failed, returning link as fallback",
+      );
     }
 
     const response: ApiResponse<{ verificationLink: string }> = {

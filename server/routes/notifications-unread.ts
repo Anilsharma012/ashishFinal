@@ -43,7 +43,9 @@ export const getUnreadNotificationsCount: RequestHandler = async (req, res) => {
 
     const response: ApiResponse<{ unread: number }> = {
       success: true,
-      data: { unread: (userNotifsCount as number) + (sellerNotifsCount as number) },
+      data: {
+        unread: (userNotifsCount as number) + (sellerNotifsCount as number),
+      },
     };
 
     res.json(response);

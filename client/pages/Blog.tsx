@@ -19,7 +19,10 @@ export default function Blog() {
 
   useEffect(() => {
     document.title = "Blog | Ashish Properties";
-    setMetaTag("description", "Property tips, market updates, and project news.");
+    setMetaTag(
+      "description",
+      "Property tips, market updates, and project news.",
+    );
     setOGTag("og:title", "Blog | Ashish Properties");
     setOGTag("og:type", "website");
     setOGTag("og:url", window.location.href);
@@ -33,8 +36,10 @@ export default function Blog() {
         if (data.success) {
           setPosts((data.data?.posts ?? []) as BlogPostLite[]);
         }
-      } catch {}
-      finally { setLoading(false); }
+      } catch {
+      } finally {
+        setLoading(false);
+      }
     };
     fetchPosts();
   }, []);
@@ -64,14 +69,27 @@ export default function Blog() {
         ) : (
           <div className="space-y-4">
             {posts.map((p) => (
-              <a key={p.slug} href={`/blog/${p.slug}`} className="block bg-white rounded-lg p-4 shadow hover:shadow-md transition-shadow">
+              <a
+                key={p.slug}
+                href={`/blog/${p.slug}`}
+                className="block bg-white rounded-lg p-4 shadow hover:shadow-md transition-shadow"
+              >
                 {p.featuredImage && (
-                  <img src={p.featuredImage} alt={p.title} loading="lazy" decoding="async" className="w-full h-48 object-cover rounded mb-3" />
+                  <img
+                    src={p.featuredImage}
+                    alt={p.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-48 object-cover rounded mb-3"
+                  />
                 )}
                 <h2 className="text-xl font-semibold">{p.title}</h2>
                 <p className="text-gray-600 mt-1">{p.excerpt}</p>
                 <div className="text-xs text-gray-500 mt-2">
-                  {(p.category || "General")} • {p.publishedAt ? new Date(p.publishedAt).toLocaleDateString() : ""}
+                  {p.category || "General"} •{" "}
+                  {p.publishedAt
+                    ? new Date(p.publishedAt).toLocaleDateString()
+                    : ""}
                 </div>
               </a>
             ))}
@@ -84,7 +102,9 @@ export default function Blog() {
 }
 
 function setMetaTag(name: string, content: string) {
-  let tag = document.querySelector(`meta[name='${name}']`) as HTMLMetaElement | null;
+  let tag = document.querySelector(
+    `meta[name='${name}']`,
+  ) as HTMLMetaElement | null;
   if (!tag) {
     tag = document.createElement("meta");
     tag.setAttribute("name", name);
@@ -94,7 +114,9 @@ function setMetaTag(name: string, content: string) {
 }
 
 function setOGTag(property: string, content: string) {
-  let tag = document.querySelector(`meta[property='${property}']`) as HTMLMetaElement | null;
+  let tag = document.querySelector(
+    `meta[property='${property}']`,
+  ) as HTMLMetaElement | null;
   if (!tag) {
     tag = document.createElement("meta");
     tag.setAttribute("property", property);

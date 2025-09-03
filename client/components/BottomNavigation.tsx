@@ -19,7 +19,9 @@ export default function BottomNavigation() {
     {
       icon: FileText,
       label: "My Ads",
-      path: isAuthenticated ? "/account/my-ads" : `/auth?returnTo=${encodeURIComponent("/account/my-ads")}`,
+      path: isAuthenticated
+        ? "/account/my-ads"
+        : `/auth?returnTo=${encodeURIComponent("/account/my-ads")}`,
       active: location.pathname === "/account/my-ads",
     },
     {
@@ -66,7 +68,9 @@ export default function BottomNavigation() {
               key={item.label}
               href={item.path}
               className={`flex-1 flex flex-col items-center justify-center py-2 relative transition-colors ${
-                item.active ? "text-[#C70000]" : "text-gray-500 hover:text-gray-700"
+                item.active
+                  ? "text-[#C70000]"
+                  : "text-gray-500 hover:text-gray-700"
               }`}
             >
               <div className="relative">

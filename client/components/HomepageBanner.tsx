@@ -117,7 +117,9 @@ export default function HomepageBanner({
           {/* Banner Image */}
           <div className="relative">
             <img
-              src={(currentBanner as any).imageUrl || (currentBanner as any).image}
+              src={
+                (currentBanner as any).imageUrl || (currentBanner as any).image
+              }
               alt={currentBanner.title}
               loading="lazy"
               decoding="async"

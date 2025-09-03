@@ -157,7 +157,9 @@ export default function PostProperty() {
   useEffect(() => {
     if (authLoading) return;
     if (!isAuthenticated) {
-      const returnTo = encodeURIComponent(window.location.pathname + window.location.search);
+      const returnTo = encodeURIComponent(
+        window.location.pathname + window.location.search,
+      );
       window.location.href = `/auth?returnTo=${returnTo}`;
       return;
     }
@@ -396,7 +398,9 @@ export default function PostProperty() {
       const data = await response.json();
 
       if (data.success) {
-        try { localStorage.removeItem("post_property_draft"); } catch {}
+        try {
+          localStorage.removeItem("post_property_draft");
+        } catch {}
         setPropertyId(data.data._id);
         if (withPackage) {
           setShowPackageSelection(true);

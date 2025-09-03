@@ -6,7 +6,8 @@ export const useUnreadCount = () => {
   useEffect(() => {
     const fetchUnreadCount = async () => {
       try {
-        const token = localStorage.getItem("token") || localStorage.getItem("auth_token");
+        const token =
+          localStorage.getItem("token") || localStorage.getItem("auth_token");
         if (!token) return;
 
         const response = await fetch("/api/chat/unread-count", {

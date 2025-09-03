@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
-import "dotenv/config"; 
-
+import "dotenv/config";
 
 import { connectToDatabase, getDatabase } from "./db/mongodb";
 import { authenticateToken, requireAdmin } from "./middleware/auth";
@@ -92,7 +91,14 @@ import {
 
 import osImportRoutes from "./routes/osImport";
 import { getPublicSettings } from "./routes/settings-public";
-import { updateSiteSettings, upsertPageBySlug, listPagesAdmin, deletePageBySlug, getSiteSettingsPublic, getPublicPageBySlug } from "./routes/cms";
+import {
+  updateSiteSettings,
+  upsertPageBySlug,
+  listPagesAdmin,
+  deletePageBySlug,
+  getSiteSettingsPublic,
+  getPublicPageBySlug,
+} from "./routes/cms";
 
 // Authentication routes
 import {
@@ -481,7 +487,7 @@ export function createServer() {
 
   const allowedOrigins = [
     "https://aproperty.netlify.app",
-"https://ashishproperties.in",
+    "https://ashishproperties.in",
     "http://localhost:5173",
     "https://295329d1a890466f9bcbc004dd730a35-0776d79bc1304d9390d1d56e1.fly.dev",
     "https://880833dcecc84a92861ca2f5c11ffbe5-ddcc24fd377b44659b202fb89.fly.dev",
@@ -693,14 +699,18 @@ export function createServer() {
   );
 
   // FCM topic subscribe (optional, requires Firebase admin env)
-  app.post('/api/notifications/subscribe', subscribeToTopic);
-  app.get('/api/notifications/unread-count', authenticateToken, getUnreadNotificationsCount);
+  app.post("/api/notifications/subscribe", subscribeToTopic);
+  app.get(
+    "/api/notifications/unread-count",
+    authenticateToken,
+    getUnreadNotificationsCount,
+  );
 
   // Dynamic ads.txt (configured via env ADSENSE_PUB_ID)
-  app.get('/ads.txt', (req, res) => {
+  app.get("/ads.txt", (req, res) => {
     const pub = process.env.ADSENSE_PUB_ID;
-    if (!pub) return res.status(404).send('');
-    res.type('text/plain').send(`google.com, ${pub}, DIRECT, f08c47fec0942fa0`);
+    if (!pub) return res.status(404).send("");
+    res.type("text/plain").send(`google.com, ${pub}, DIRECT, f08c47fec0942fa0`);
   });
 
   // Admin property approval routes
@@ -1330,38 +1340,53 @@ export function createServer() {
   );
 
   // Sitemap XML
-  app.get('/sitemap.xml', async (req, res) => {
+  app.get("/sitemap.xml", async (req, res) => {
     try {
       const db = getDatabase();
-      const base = `${req.protocol}://${req.get('host')}`;
+      const base = `${req.protocol}://${req.get("host")}`;
       const urls: string[] = [
-        '/', '/blog', '/categories', '/properties', '/contact-us', '/about-us'
+        "/",
+        "/blog",
+        "/categories",
+        "/properties",
+        "/contact-us",
+        "/about-us",
       ];
-      const posts = await db.collection('blog_posts').find({ status: 'published' }, { projection: { slug: 1, updatedAt: 1 } }).toArray();
+      const posts = await db
+        .collection("blog_posts")
+        .find(
+          { status: "published" },
+          { projection: { slug: 1, updatedAt: 1 } },
+        )
+        .toArray();
       const now = new Date().toISOString();
       const xmlParts: string[] = [];
       xmlParts.push('<?xml version="1.0" encoding="UTF-8"?>');
-      xmlParts.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+      xmlParts.push(
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      );
       urls.forEach((u) => {
-        xmlParts.push('<url>');
+        xmlParts.push("<url>");
         xmlParts.push(`<loc>${base}${u}</loc>`);
         xmlParts.push(`<lastmod>${now}</lastmod>`);
-        xmlParts.push('<changefreq>daily</changefreq>');
-        xmlParts.push('<priority>0.8</priority>');
-        xmlParts.push('</url>');
+        xmlParts.push("<changefreq>daily</changefreq>");
+        xmlParts.push("<priority>0.8</priority>");
+        xmlParts.push("</url>");
       });
       posts.forEach((p: any) => {
-        xmlParts.push('<url>');
+        xmlParts.push("<url>");
         xmlParts.push(`<loc>${base}/blog/${p.slug}</loc>`);
-        xmlParts.push(`<lastmod>${(p.updatedAt || new Date()).toISOString?.() || now}</lastmod>`);
-        xmlParts.push('<changefreq>weekly</changefreq>');
-        xmlParts.push('<priority>0.6</priority>');
-        xmlParts.push('</url>');
+        xmlParts.push(
+          `<lastmod>${(p.updatedAt || new Date()).toISOString?.() || now}</lastmod>`,
+        );
+        xmlParts.push("<changefreq>weekly</changefreq>");
+        xmlParts.push("<priority>0.6</priority>");
+        xmlParts.push("</url>");
       });
-      xmlParts.push('</urlset>');
-      res.type('application/xml').send(xmlParts.join(''));
+      xmlParts.push("</urlset>");
+      res.type("application/xml").send(xmlParts.join(""));
     } catch (e) {
-      res.status(500).send('');
+      res.status(500).send("");
     }
   });
   app.post(
@@ -1526,10 +1551,25 @@ export function createServer() {
   app.get("/api/pages/:slug", getPublicPageBySlug); // no-store inside handler
 
   // Unified CMS: admin
-  app.put("/api/admin/settings", authenticateToken, requireAdmin, updateSiteSettings);
+  app.put(
+    "/api/admin/settings",
+    authenticateToken,
+    requireAdmin,
+    updateSiteSettings,
+  );
   app.get("/api/admin/pages", authenticateToken, requireAdmin, listPagesAdmin);
-  app.put("/api/admin/pages/:slug", authenticateToken, requireAdmin, upsertPageBySlug);
-  app.delete("/api/admin/pages/:slug", authenticateToken, requireAdmin, deletePageBySlug);
+  app.put(
+    "/api/admin/pages/:slug",
+    authenticateToken,
+    requireAdmin,
+    upsertPageBySlug,
+  );
+  app.delete(
+    "/api/admin/pages/:slug",
+    authenticateToken,
+    requireAdmin,
+    deletePageBySlug,
+  );
   app.get(
     "/api/admin/content",
     authenticateToken,

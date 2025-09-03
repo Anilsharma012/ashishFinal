@@ -27,7 +27,12 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase only if required env vars are present
-const isConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId);
+const isConfigured = Boolean(
+  firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.projectId &&
+    firebaseConfig.appId,
+);
 let app: any = null;
 let analytics: any = undefined;
 if (isConfigured) {
@@ -36,13 +41,15 @@ if (isConfigured) {
     analytics = getAnalytics(app);
   }
 } else {
-  console.warn("Firebase not configured: missing env vars. App will run without Firebase features.");
+  console.warn(
+    "Firebase not configured: missing env vars. App will run without Firebase features.",
+  );
 }
 export { analytics };
 
 // Initialize Firebase Auth/Firestore conditionally
-export const auth: any = isConfigured ? getAuth(app) : null as any;
-export const db: any = isConfigured ? getFirestore(app) : null as any;
+export const auth: any = isConfigured ? getAuth(app) : (null as any);
+export const db: any = isConfigured ? getFirestore(app) : (null as any);
 
 // Google Auth Provider
 export const googleProvider = new GoogleAuthProvider();
@@ -227,7 +234,8 @@ export const signInWithGoogle = async (): Promise<{
         message = "Authentication cancelled by user";
         break;
       case "auth/popup-blocked":
-        message = "Popup blocked by browser. Please allow popups and try again.";
+        message =
+          "Popup blocked by browser. Please allow popups and try again.";
         break;
       case "auth/cancelled-popup-request":
         message = "Authentication cancelled";
@@ -245,7 +253,6 @@ export const signInWithGoogle = async (): Promise<{
     throw new Error(message);
   }
 };
-
 
 // Sign out
 export const signOutUser = async (): Promise<void> => {

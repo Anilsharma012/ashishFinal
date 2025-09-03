@@ -41,8 +41,13 @@ export default function OLXStyleListings() {
     try {
       console.log("🏠 Fetching properties...");
 
-      const res = await (window as any).api("properties?status=active&limit=10");
-      console.log("📡 Properties response:", { status: res.status, ok: res.ok });
+      const res = await (window as any).api(
+        "properties?status=active&limit=10",
+      );
+      console.log("📡 Properties response:", {
+        status: res.status,
+        ok: res.ok,
+      });
 
       if (res.ok) {
         const data = res.json;
@@ -60,7 +65,10 @@ export default function OLXStyleListings() {
       console.log("🔄 Using mock properties data");
       loadMockProperties();
     } catch (error: any) {
-      console.error("❌ Error fetching properties:", error?.message || String(error));
+      console.error(
+        "❌ Error fetching properties:",
+        error?.message || String(error),
+      );
 
       // Load mock data as fallback
       loadMockProperties();

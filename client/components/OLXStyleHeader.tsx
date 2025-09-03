@@ -1,12 +1,5 @@
 import React, { useState } from "react";
-import {
-  Search,
-  Heart,
-  Menu,
-  Bell,
-  User,
-  LogOut,
-} from "lucide-react";
+import { Search, Heart, Menu, Bell, User, LogOut } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { ROHTAK_AREAS } from "@shared/types";
 import MenuDashboard from "./MenuDashboard";
@@ -71,14 +64,14 @@ export default function OLXStyleHeader() {
 
           {/* Notifications */}
           <button
-            onClick={() => (window.location.href = '/notifications')}
+            onClick={() => (window.location.href = "/notifications")}
             className="relative p-2 hover:bg-red-700 rounded-lg transition-colors text-white"
             aria-label="Notifications"
           >
             <Bell className="h-6 w-6" />
             {unread > 0 && (
               <span className="absolute -top-1 -right-1 bg-white text-[#C70000] text-xs font-bold rounded-full h-5 min-w-[1.25rem] px-1 flex items-center justify-center">
-                {unread > 9 ? '9+' : unread}
+                {unread > 9 ? "9+" : unread}
               </span>
             )}
           </button>

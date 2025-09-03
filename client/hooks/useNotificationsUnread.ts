@@ -7,7 +7,8 @@ export const useNotificationsUnread = () => {
     let active = true;
     const fetchCount = async () => {
       try {
-        const token = localStorage.getItem("token") || localStorage.getItem("auth_token");
+        const token =
+          localStorage.getItem("token") || localStorage.getItem("auth_token");
         if (!token) return;
         const res = await fetch("/api/notifications/unread-count", {
           headers: { Authorization: `Bearer ${token}` },

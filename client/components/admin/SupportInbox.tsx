@@ -159,7 +159,9 @@ export default function SupportInbox() {
                     </div>
                     <div className="text-right">
                       <span className="text-xs text-gray-400">
-                        {formatTime(conversation.lastMessageAt || conversation.createdAt)}
+                        {formatTime(
+                          conversation.lastMessageAt || conversation.createdAt,
+                        )}
                       </span>
                       {conversation.hasUnreadAdminMessages && (
                         <div className="w-2 h-2 bg-red-500 rounded-full ml-auto mt-1"></div>

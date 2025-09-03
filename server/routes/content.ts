@@ -96,9 +96,7 @@ export const createContentPage: RequestHandler = async (req, res) => {
     } = req.body;
 
     // Check if slug already exists
-    const existingPage = await db
-      .collection("pages")
-      .findOne({ slug });
+    const existingPage = await db.collection("pages").findOne({ slug });
 
     if (existingPage) {
       return res.status(400).json({
@@ -157,12 +155,10 @@ export const updateContentPage: RequestHandler = async (req, res) => {
 
     // Check if slug is being changed and if it conflicts
     if (updateData.slug) {
-      const existingPage = await db
-        .collection("pages")
-        .findOne({ 
-          slug: updateData.slug,
-          _id: { $ne: new ObjectId(pageId) }
-        });
+      const existingPage = await db.collection("pages").findOne({
+        slug: updateData.slug,
+        _id: { $ne: new ObjectId(pageId) },
+      });
 
       if (existingPage) {
         return res.status(400).json({
@@ -243,9 +239,7 @@ export const initializeContentPages: RequestHandler = async (req, res) => {
     const db = getDatabase();
 
     // Check if pages already exist
-    const existingPagesCount = await db
-      .collection("pages")
-      .countDocuments();
+    const existingPagesCount = await db.collection("pages").countDocuments();
 
     if (existingPagesCount > 0) {
       return res.json({
@@ -286,8 +280,10 @@ export const initializeContentPages: RequestHandler = async (req, res) => {
             </p>
           </div>
         `,
-        metaTitle: "About Us - Aashish Property | Trusted Real Estate Partner in Rohtak",
-        metaDescription: "Learn more about Aashish Property, your trusted real estate partner in Rohtak. We provide residential and commercial property solutions with exceptional service.",
+        metaTitle:
+          "About Us - Aashish Property | Trusted Real Estate Partner in Rohtak",
+        metaDescription:
+          "Learn more about Aashish Property, your trusted real estate partner in Rohtak. We provide residential and commercial property solutions with exceptional service.",
         status: "published",
         type: "page",
         createdAt: new Date(),
@@ -332,7 +328,8 @@ export const initializeContentPages: RequestHandler = async (req, res) => {
           </div>
         `,
         metaTitle: "Privacy Policy - Aashish Property",
-        metaDescription: "Read our privacy policy to understand how Aashish Property collects, uses, and protects your personal information.",
+        metaDescription:
+          "Read our privacy policy to understand how Aashish Property collects, uses, and protects your personal information.",
         status: "published",
         type: "policy",
         createdAt: new Date(),
@@ -375,7 +372,8 @@ export const initializeContentPages: RequestHandler = async (req, res) => {
           </div>
         `,
         metaTitle: "Terms and Conditions - Aashish Property",
-        metaDescription: "Read the terms and conditions for using Aashish Property platform and services.",
+        metaDescription:
+          "Read the terms and conditions for using Aashish Property platform and services.",
         status: "published",
         type: "terms",
         createdAt: new Date(),
@@ -425,7 +423,8 @@ export const initializeContentPages: RequestHandler = async (req, res) => {
           </div>
         `,
         metaTitle: "Refund Policy - Aashish Property",
-        metaDescription: "Understanding our refund policy for Aashish Property services and charges.",
+        metaDescription:
+          "Understanding our refund policy for Aashish Property services and charges.",
         status: "published",
         type: "policy",
         createdAt: new Date(),
@@ -463,10 +462,9 @@ export const getPublishedPages: RequestHandler = async (req, res) => {
 
     const pages = await db
       .collection("pages")
-      .find(
-        filter,
-        { projection: { title: 1, slug: 1, type: 1, updatedAt: 1 } }
-      )
+      .find(filter, {
+        projection: { title: 1, slug: 1, type: 1, updatedAt: 1 },
+      })
       .sort({ type: 1, title: 1 })
       .toArray();
 
@@ -485,8 +483,6 @@ export const getPublishedPages: RequestHandler = async (req, res) => {
   }
 };
 
-
-
 // Track page view (public)
 export const trackPageView: RequestHandler = async (req, res) => {
   try {
@@ -494,15 +490,13 @@ export const trackPageView: RequestHandler = async (req, res) => {
     const { pageId } = req.params;
 
     // Increment view count
-    await db
-      .collection("pages")
-      .updateOne(
-        { _id: new ObjectId(pageId) },
-        {
-          $inc: { views: 1 },
-          $set: { lastViewed: new Date() }
-        }
-      );
+    await db.collection("pages").updateOne(
+      { _id: new ObjectId(pageId) },
+      {
+        $inc: { views: 1 },
+        $set: { lastViewed: new Date() },
+      },
+    );
 
     res.json({
       success: true,

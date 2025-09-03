@@ -303,7 +303,9 @@ export default function Admin() {
           if (token) {
             await fetchAdminData();
           } else {
-            console.log("No token present; loading mock admin data (safe mode)");
+            console.log(
+              "No token present; loading mock admin data (safe mode)",
+            );
             loadMockData();
           }
         } else {
@@ -314,7 +316,10 @@ export default function Admin() {
         const detail = {
           message: error?.message || String(error),
           name: error?.name,
-          stack: typeof error?.stack === "string" ? error.stack.split("\n")[0] : undefined,
+          stack:
+            typeof error?.stack === "string"
+              ? error.stack.split("\n")[0]
+              : undefined,
           url: createApiUrl("admin/stats"),
           type: typeof error,
         };
@@ -514,7 +519,10 @@ export default function Admin() {
           console.error("Properties fetch failed:", propertiesData.error);
           errors.push("Properties API failed");
         }
-      } else if (propertiesResponse.status === 401 || propertiesResponse.status === 403) {
+      } else if (
+        propertiesResponse.status === 401 ||
+        propertiesResponse.status === 403
+      ) {
         console.warn("Properties unauthorized; switching to safe mode");
         loadMockData();
         return;

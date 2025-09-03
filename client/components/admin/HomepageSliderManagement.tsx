@@ -76,7 +76,10 @@ export default function HomepageSliderManagement() {
   });
 
   useEffect(() => {
-    if (!token) { setLoading(false); return; }
+    if (!token) {
+      setLoading(false);
+      return;
+    }
     fetchSliders();
   }, [token]);
 
