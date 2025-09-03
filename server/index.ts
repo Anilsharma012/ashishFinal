@@ -91,6 +91,7 @@ import {
 } from "./routes/os-public";
 
 import osImportRoutes from "./routes/osImport";
+import { getPublicSettings } from "./routes/settings-public";
 
 // Authentication routes
 import {
