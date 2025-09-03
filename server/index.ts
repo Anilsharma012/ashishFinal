@@ -1661,6 +1661,10 @@ export function createServer() {
   // Public homepage slider routes
   app.get("/api/homepage-sliders", getActiveHomepageSliders);
 
+  // Public consolidated settings
+  const { getPublicSettings } = require("./routes/settings-public");
+  app.get("/api/settings", getPublicSettings);
+
   // Bank transfer management routes
   app.get(
     "/api/admin/bank-transfers",
