@@ -264,10 +264,10 @@ export default function Admin() {
         console.log("📍 Current environment:", window.location.href);
 
         // Log API configuration for debugging
-        const testUrl = createApiUrl("admin/stats");
+        const testUrl = createApiUrl("ping");
         console.log("🎯 Testing API endpoint:", testUrl);
 
-        // Try a simple fetch with a reasonable timeout
+        // Try a simple fetch to public health endpoint with a reasonable timeout
         const controller = new AbortController();
         const timeoutId = setTimeout(() => {
           console.log("⏰ Request timeout after 10 seconds");
@@ -298,9 +298,14 @@ export default function Admin() {
         }
 
         // If we get here, connectivity is working
-        console.log("✅ Connectivity test passed, loading admin data");
+        console.log("✅ Connectivity test passed (ping)");
         if (!skipDataLoading) {
-          await fetchAdminData();
+          if (token) {
+            await fetchAdminData();
+          } else {
+            console.log("No token present; loading mock admin data (safe mode)");
+            loadMockData();
+          }
         } else {
           setLoading(false);
           setOfflineMode(true);
