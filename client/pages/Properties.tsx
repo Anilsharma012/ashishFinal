@@ -22,17 +22,27 @@ export default function Properties() {
     try {
       setLoading(true);
       const params = new URLSearchParams();
+      // Ensure only active, approved listings
+      params.append("status", "active");
       if (category) params.append("propertyType", category);
       if (subcategory) params.append("subCategory", subcategory);
 
-      const response = await fetch(`/api/properties?${params}`);
-      const data = await response.json();
+      const apiResponse = await (window as any).api(`properties?${params}`);
+      const data = apiResponse.ok
+        ? apiResponse.json
+        : { success: false, error: "Failed to fetch properties" };
 
-      if (data.success) {
-        setProperties(data.data.properties);
+      if (data?.success) {
+        const list = Array.isArray(data.data)
+          ? data.data
+          : data.data?.properties || [];
+        setProperties(list);
+      } else {
+        setProperties([]);
       }
     } catch (error) {
-      console.error("Error fetching properties:", error);
+      console.error("Error fetching properties:", (error as any)?.message || error);
+      setProperties([]);
     } finally {
       setLoading(false);
     }
