@@ -76,6 +76,7 @@ export default function HomepageSliderManagement() {
   });
 
   useEffect(() => {
+    if (!token) { setLoading(false); return; }
     fetchSliders();
   }, [token]);
 
@@ -85,7 +86,8 @@ export default function HomepageSliderManagement() {
       setError("");
 
       const response = await fetch("/api/admin/homepage-sliders", {
-        headers: { Authorization: `Bearer ${token}` },
+        credentials: "include",
+        headers: {},
       });
 
       if (response.ok) {
@@ -128,7 +130,6 @@ export default function HomepageSliderManagement() {
         method,
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(formData),
       });
