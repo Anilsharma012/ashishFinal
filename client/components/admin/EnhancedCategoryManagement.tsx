@@ -110,7 +110,12 @@ export default function EnhancedCategoryManagement() {
       if (response.ok) {
         const data = await response.json();
         if (data.success) {
-          setCategories(data.data.sort((a: Category, b: Category) => a.order - b.order));
+          const list: Category[] = Array.isArray(data.data)
+            ? data.data
+            : Array.isArray(data.data?.categories)
+            ? data.data.categories
+            : [];
+          setCategories(list.sort((a: Category, b: Category) => (a?.order ?? 0) - (b?.order ?? 0)));
         } else {
           setError(data.error || "Failed to fetch categories");
         }
