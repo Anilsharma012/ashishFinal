@@ -3,8 +3,7 @@ import {
   Search,
   Heart,
   Menu,
-  MapPin,
-  ChevronDown,
+  Bell,
   User,
   LogOut,
 } from "lucide-react";
