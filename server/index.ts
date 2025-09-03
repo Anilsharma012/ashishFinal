@@ -688,6 +688,16 @@ export function createServer() {
     deleteUserNotification,
   );
 
+  // FCM topic subscribe (optional, requires Firebase admin env)
+  app.post('/api/notifications/subscribe', (await import('./routes/notifications-subscribe')).subscribeToTopic);
+
+  // Dynamic ads.txt (configured via env ADSENSE_PUB_ID)
+  app.get('/ads.txt', (req, res) => {
+    const pub = process.env.ADSENSE_PUB_ID;
+    if (!pub) return res.status(404).send('');
+    res.type('text/plain').send(`google.com, ${pub}, DIRECT, f08c47fec0942fa0`);
+  });
+
   // Admin property approval routes
   app.get(
     "/api/admin/properties/pending",
