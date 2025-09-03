@@ -344,6 +344,7 @@ import {
   getUsers,
   getNotificationById,
 } from "./routes/notifications";
+import { subscribeToTopic } from "./routes/notifications-subscribe";
 
 // Homepage slider routes
 import {
@@ -567,7 +568,7 @@ export function createServer() {
         dbError = error.message;
         try {
           // If database not initialized, try to connect
-          console.log("�� Database not initialized, attempting connection...");
+          console.log("🔄 Database not initialized, attempting connection...");
           const connection = await connectToDatabase();
           db = connection.db;
           await db.admin().ping();
