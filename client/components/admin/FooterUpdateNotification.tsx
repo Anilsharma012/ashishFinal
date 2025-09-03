@@ -16,7 +16,9 @@ export default function FooterUpdateNotification({ className = "" }: FooterUpdat
   useEffect(() => {
     const handleFooterUpdate = () => {
       const notification = {
-        id: Date.now().toString(),
+        id: (typeof crypto !== 'undefined' && 'randomUUID' in crypto)
+          ? (crypto as any).randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
         type: 'info' as const,
         message: '🔄 Footer updated! Changes are now live on the website.',
         timestamp: new Date()
@@ -32,7 +34,9 @@ export default function FooterUpdateNotification({ className = "" }: FooterUpdat
 
     const handlePageCreate = () => {
       const notification = {
-        id: Date.now().toString(),
+        id: (typeof crypto !== 'undefined' && 'randomUUID' in crypto)
+          ? (crypto as any).randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
         type: 'success' as const,
         message: '✅ Page published! It will appear in the footer automatically.',
         timestamp: new Date()
