@@ -17,7 +17,7 @@ export default function OLXStyleHeader() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const unread = useUnreadCount();
+  const unread = useNotificationsUnread();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
