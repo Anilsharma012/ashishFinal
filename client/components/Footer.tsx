@@ -396,6 +396,21 @@ export default function Footer() {
       // Only try API calls if online and environment seems stable
       if (navigator.onLine && !document.hidden) {
         try {
+          // Try consolidated settings first
+          const siteSettings = await bulletproofFetch(
+            "/api/settings",
+            "Site settings",
+          );
+          if (siteSettings && siteSettings.success && siteSettings.data) {
+            try {
+              const footer = siteSettings.data.footer || {};
+              setFooterSettings((prev) => ({ ...prev, ...footer }));
+              setLastUpdated(siteSettings.data.updatedAt || new Date().toISOString());
+            } catch (stateError) {
+              console.warn("❌ Error applying site settings:", stateError?.message);
+            }
+          }
+
           // Attempt to fetch footer settings with bulletproof protection
           const settingsData = await bulletproofFetch(
             "/api/footer/settings",
