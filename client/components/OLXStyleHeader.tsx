@@ -76,8 +76,11 @@ export default function OLXStyleHeader() {
             aria-label="Notifications"
           >
             <Bell className="h-6 w-6" />
-            {/* Unread badge placeholder, can be wired to actual count */}
-            <span id="notif-badge" className="absolute -top-1 -right-1 bg-white text-[#C70000] text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden"></span>
+            {unread > 0 && (
+              <span className="absolute -top-1 -right-1 bg-white text-[#C70000] text-xs font-bold rounded-full h-5 min-w-[1.25rem] px-1 flex items-center justify-center">
+                {unread > 9 ? '9+' : unread}
+              </span>
+            )}
           </button>
         </div>
 
