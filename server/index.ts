@@ -92,6 +92,7 @@ import {
 
 import osImportRoutes from "./routes/osImport";
 import { getPublicSettings } from "./routes/settings-public";
+import { updateSiteSettings, upsertPageBySlug, listPagesAdmin, deletePageBySlug, getSiteSettingsPublic, getPublicPageBySlug } from "./routes/cms";
 
 // Authentication routes
 import {
