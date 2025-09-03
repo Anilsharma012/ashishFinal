@@ -1515,12 +1515,21 @@ export function createServer() {
     getPackageStats,
   );
 
-  // Content Management routes
+  // Content Management routes (legacy)
   app.get("/api/content/pages", getPublishedPages);
-  app.get("/api/pages", getPublishedPages); // Alias for content pages
-  app.get("/api/content/pages/slug/:slug", getContentPageBySlug); // Public page by slug
-  app.get("/api/pages/:slug", getContentPageBySlug); // Alias for slug access
-  app.post("/api/content/pages/:pageId/view", trackPageView); // Track page view // Track page view
+  app.get("/api/pages", getPublishedPages);
+  app.get("/api/content/pages/slug/:slug", getContentPageBySlug);
+  app.post("/api/content/pages/:pageId/view", trackPageView);
+
+  // Unified CMS: public
+  app.get("/api/settings", getSiteSettingsPublic); // no-store inside handler
+  app.get("/api/pages/:slug", getPublicPageBySlug); // no-store inside handler
+
+  // Unified CMS: admin
+  app.put("/api/admin/settings", authenticateToken, requireAdmin, updateSiteSettings);
+  app.get("/api/admin/pages", authenticateToken, requireAdmin, listPagesAdmin);
+  app.put("/api/admin/pages/:slug", authenticateToken, requireAdmin, upsertPageBySlug);
+  app.delete("/api/admin/pages/:slug", authenticateToken, requireAdmin, deletePageBySlug);
   app.get(
     "/api/admin/content",
     authenticateToken,
