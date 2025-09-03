@@ -147,10 +147,10 @@ export default function SupportInbox() {
                       </h3>
                       <p className="text-sm text-gray-600 mt-1">
                         Participants:{" "}
-                        {conversation.participantDetails
-                          .filter((p) => p.userType !== "admin")
+                        {(conversation.participantDetails ?? [])
+                          .filter((p) => p && p.userType !== "admin")
                           .map((p) => p.name)
-                          .join(", ")}
+                          .join(", ") || "N/A"}
                       </p>
                       <p className="text-sm text-gray-500 mt-2">
                         Last message:{" "}
@@ -159,7 +159,7 @@ export default function SupportInbox() {
                     </div>
                     <div className="text-right">
                       <span className="text-xs text-gray-400">
-                        {formatTime(conversation.lastMessageAt)}
+                        {formatTime(conversation.lastMessageAt || conversation.createdAt)}
                       </span>
                       {conversation.hasUnreadAdminMessages && (
                         <div className="w-2 h-2 bg-red-500 rounded-full ml-auto mt-1"></div>
