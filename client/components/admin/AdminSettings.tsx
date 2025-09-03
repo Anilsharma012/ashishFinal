@@ -124,11 +124,15 @@ export default function AdminSettings() {
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
+    if (!token) {
+      setLoading(false);
+      return;
+    }
     fetchSettings();
-  }, []);
+  }, [token]);
 
   const fetchSettings = async () => {
-    if (!token) return;
+    if (!token) { setLoading(false); return; }
 
     try {
       setLoading(true);
