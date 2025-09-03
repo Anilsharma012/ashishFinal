@@ -119,6 +119,8 @@ export default function HomepageBanner({
             <img
               src={(currentBanner as any).imageUrl || (currentBanner as any).image}
               alt={currentBanner.title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-24 md:h-32 object-cover rounded-lg"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
@@ -162,20 +164,31 @@ export default function HomepageBanner({
           </div>
         </div>
 
-        {/* Banner indicators (dots) if multiple banners */}
+        {/* Thumbnail strip */}
         {banners.length > 1 && (
-          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1">
-            {banners.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                  index === currentIndex
-                    ? "bg-white"
-                    : "bg-white/50 hover:bg-white/70"
-                }`}
-              />
-            ))}
+          <div className="mt-2 overflow-x-auto no-scrollbar">
+            <div className="flex space-x-2">
+              {banners.map((b, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentIndex(index)}
+                  className={`relative w-16 h-10 flex-shrink-0 rounded overflow-hidden border ${currentIndex === index ? "border-white" : "border-white/40"}`}
+                  aria-label={`Go to banner ${index + 1}`}
+                >
+                  <img
+                    src={(b as any).imageUrl || (b as any).image}
+                    alt={b.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.src = `https://via.placeholder.com/160x100/f97316/ffffff?text=${encodeURIComponent(b.title)}`;
+                    }}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>
