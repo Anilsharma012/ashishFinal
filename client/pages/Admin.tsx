@@ -276,12 +276,12 @@ export default function Admin() {
 
         const response = await fetch(testUrl, {
           headers: {
-            Authorization: `Bearer ${token}`,
             "Cache-Control": "no-cache",
             Pragma: "no-cache",
           },
           signal: controller.signal,
           cache: "no-cache",
+          credentials: "include",
         });
 
         clearTimeout(timeoutId);
@@ -376,7 +376,8 @@ export default function Admin() {
 
   const fetchAdminData = async () => {
     if (!token) {
-      console.log("No token available for admin data fetch");
+      console.log("No token available - switching to safe offline mode");
+      loadMockData();
       return;
     }
 
@@ -398,10 +399,10 @@ export default function Admin() {
 
       const statsResponse = await fetch(statsUrl, {
         headers: {
-          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
         cache: "no-cache",
+        credentials: "include",
       });
 
       console.log("📊 Stats response:", {
@@ -451,7 +452,7 @@ export default function Admin() {
     try {
       console.log("Fetching admin users...");
       const usersResponse = await fetch(createApiUrl("admin/users?limit=10"), {
-        headers: { Authorization: `Bearer ${token}` },
+        credentials: "include",
       });
 
       if (usersResponse.ok) {
@@ -485,7 +486,7 @@ export default function Admin() {
       const propertiesResponse = await fetch(
         createApiUrl("admin/properties?limit=10"),
         {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: "include",
         },
       );
 
@@ -560,16 +561,11 @@ export default function Admin() {
     );
   }
 
-  // Redirect if not authenticated or not admin
+  // If not authenticated, enter Safe Mode (no token)
   if (!isAuthenticated || user?.userType !== "admin") {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-gray-600 mb-4">Redirecting to admin login...</p>
-          <div className="animate-spin w-6 h-6 border-2 border-[#C70000] border-t-transparent rounded-full mx-auto"></div>
-        </div>
-      </div>
-    );
+    if (!offlineMode && loading) {
+      loadMockData();
+    }
   }
 
   const renderDashboard = () => (
