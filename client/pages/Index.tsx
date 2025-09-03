@@ -11,6 +11,7 @@ import HomepageBanner from "../components/HomepageBanner";
 import StaticFooter from "../components/StaticFooter";
 import HeroImageSlider from "../components/HeroImageSlider";
 import PropertyAdsSlider from "../components/PropertyAdsSlider";
+import AdSlot from "../components/AdSlot";
 
 export default function Index() {
   return (
@@ -22,6 +23,13 @@ export default function Index() {
 
         {/* Hero Image Slider */}
         <HeroImageSlider />
+
+        {/* Ad Slot: Below hero (CLS-safe) */}
+        {import.meta.env.VITE_ADSENSE_CLIENT ? (
+          <div className="px-4 mt-4">
+            <AdSlot format="horizontal" />
+          </div>
+        ) : null}
 
         {/* Property Ads Slider */}
         <PropertyAdsSlider />
