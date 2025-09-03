@@ -57,6 +57,10 @@ import Messages from "./pages/Messages";
 import MyProperties from "./pages/MyProperties";
 import Clients from "./pages/Clients";
 import Favorites from "./pages/Favorites";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
+import Maps from "./pages/Maps";
+import NewProjects from "./pages/NewProjects";
 import RecentViews from "./pages/RecentViews";
 import Leads from "./pages/Leads";
 import Notifications from "./pages/Notifications";
@@ -177,6 +181,12 @@ function App() {
                   <Route path="/my-properties" element={<MyProperties />} />
                   <Route path="/clients" element={<Clients />} />
                   <Route path="/favorites" element={<Favorites />} />
+                  <Route path="/wishlist" element={<Favorites />} />
+                  <Route path="/account/my-ads" element={<MyProperties />} />
+                  <Route path="/blog" element={<Blog />} />
+                  <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/maps" element={<Maps />} />
+                  <Route path="/new-projects" element={<NewProjects />} />
                   <Route path="/recent-views" element={<RecentViews />} />
                   <Route path="/leads" element={<Leads />} />
                   <Route path="/notifications" element={<Notifications />} />

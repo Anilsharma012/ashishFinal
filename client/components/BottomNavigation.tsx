@@ -1,11 +1,13 @@
 import React from "react";
-import { Home, Grid3X3, MessageCircle, Plus, User } from "lucide-react";
+import { Home, MessageCircle, Plus, User, FileText } from "lucide-react";
 import { useLocation } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 import { useUnreadCount } from "../hooks/useUnreadCount";
 
 export default function BottomNavigation() {
   const location = useLocation();
   const unreadCount = useUnreadCount();
+  const { isAuthenticated } = useAuth();
 
   const navItems = [
     {
@@ -15,10 +17,10 @@ export default function BottomNavigation() {
       active: location.pathname === "/",
     },
     {
-      icon: Grid3X3,
-      label: "Categories",
-      path: "/categories",
-      active: location.pathname === "/categories",
+      icon: FileText,
+      label: "My Ads",
+      path: isAuthenticated ? "/account/my-ads" : `/auth?returnTo=${encodeURIComponent("/account/my-ads")}`,
+      active: location.pathname === "/account/my-ads",
     },
     {
       icon: null, // Center button placeholder

@@ -155,14 +155,12 @@ export default function PostProperty() {
   });
 
   useEffect(() => {
-    // Wait for auth loading to complete
     if (authLoading) return;
-
     if (!isAuthenticated) {
-      window.location.href = "/auth";
+      const returnTo = encodeURIComponent(window.location.pathname + window.location.search);
+      window.location.href = `/auth?returnTo=${returnTo}`;
       return;
     }
-
     if (user) {
       setFormData((prev) => ({
         ...prev,
@@ -173,7 +171,7 @@ export default function PostProperty() {
         },
       }));
     }
-  }, [isAuthenticated, user]);
+  }, [authLoading, isAuthenticated, user]);
 
   useEffect(() => {
     // JS wiring for wizard actions
@@ -312,6 +310,33 @@ export default function PostProperty() {
     setCurrentStep((prev) => prev - 1);
   };
 
+  // Load saved draft on mount
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("post_property_draft");
+      if (raw) {
+        const draft = JSON.parse(raw);
+        // Do not restore images from draft
+        setFormData((prev) => ({
+          ...prev,
+          ...draft,
+          images: [],
+        }));
+      }
+    } catch {}
+  }, []);
+
+  // Autosave draft with 5s debounce
+  useEffect(() => {
+    const id = setTimeout(() => {
+      try {
+        const { images, ...rest } = formData as any;
+        localStorage.setItem("post_property_draft", JSON.stringify(rest));
+      } catch {}
+    }, 5000);
+    return () => clearTimeout(id);
+  }, [formData]);
+
   const handleSubmit = async (withPackage = false) => {
     try {
       setLoading(true);
@@ -371,6 +396,7 @@ export default function PostProperty() {
       const data = await response.json();
 
       if (data.success) {
+        try { localStorage.removeItem("post_property_draft"); } catch {}
         setPropertyId(data.data._id);
         if (withPackage) {
           setShowPackageSelection(true);
@@ -413,7 +439,11 @@ export default function PostProperty() {
   };
 
   if (!isAuthenticated) {
-    return null;
+    return (
+      <div className="min-h-screen flex items-center justify-center text-gray-700">
+        Redirecting to login...
+      </div>
+    );
   }
 
   if (showPackageSelection) {

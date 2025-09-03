@@ -1324,6 +1324,42 @@ export function createServer() {
     requireAdmin,
     getAdminConversations,
   );
+
+  // Sitemap XML
+  app.get('/sitemap.xml', async (req, res) => {
+    try {
+      const db = getDatabase();
+      const base = `${req.protocol}://${req.get('host')}`;
+      const urls: string[] = [
+        '/', '/blog', '/categories', '/properties', '/contact-us', '/about-us'
+      ];
+      const posts = await db.collection('blog_posts').find({ status: 'published' }, { projection: { slug: 1, updatedAt: 1 } }).toArray();
+      const now = new Date().toISOString();
+      const xmlParts: string[] = [];
+      xmlParts.push('<?xml version="1.0" encoding="UTF-8"?>');
+      xmlParts.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+      urls.forEach((u) => {
+        xmlParts.push('<url>');
+        xmlParts.push(`<loc>${base}${u}</loc>`);
+        xmlParts.push(`<lastmod>${now}</lastmod>`);
+        xmlParts.push('<changefreq>daily</changefreq>');
+        xmlParts.push('<priority>0.8</priority>');
+        xmlParts.push('</url>');
+      });
+      posts.forEach((p: any) => {
+        xmlParts.push('<url>');
+        xmlParts.push(`<loc>${base}/blog/${p.slug}</loc>`);
+        xmlParts.push(`<lastmod>${(p.updatedAt || new Date()).toISOString?.() || now}</lastmod>`);
+        xmlParts.push('<changefreq>weekly</changefreq>');
+        xmlParts.push('<priority>0.6</priority>');
+        xmlParts.push('</url>');
+      });
+      xmlParts.push('</urlset>');
+      res.type('application/xml').send(xmlParts.join(''));
+    } catch (e) {
+      res.status(500).send('');
+    }
+  });
   app.post(
     "/api/admin/conversations/:id/messages",
     authenticateToken,
