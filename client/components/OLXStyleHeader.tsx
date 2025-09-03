@@ -62,9 +62,8 @@ export default function OLXStyleHeader() {
 
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <div className="text-2xl font-bold">
-              <span className="text-white">AASHISH</span>
-              <span className="text-white"> PROPERTY</span>
+            <div className="text-2xl font-bold text-white">
+              ASHISH PROPERTIES
             </div>
           </div>
 
