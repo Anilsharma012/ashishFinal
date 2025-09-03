@@ -19,7 +19,7 @@ export default function Index() {
       <OLXStyleHeader />
       <main className="pb-16 bg-gradient-to-b from-red-50 to-white">
         {/* Big banner above hero */}
-        <TopBanner />
+        {/* <TopBanner /> */}
 
         {/* Hero Image Slider */}
         <HeroImageSlider />
