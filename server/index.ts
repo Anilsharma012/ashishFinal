@@ -344,6 +344,7 @@ import {
   getUsers,
   getNotificationById,
 } from "./routes/notifications";
+import { getUnreadNotificationsCount } from "./routes/notifications-unread";
 import { subscribeToTopic } from "./routes/notifications-subscribe";
 
 // Homepage slider routes
