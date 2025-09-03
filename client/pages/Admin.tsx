@@ -427,6 +427,10 @@ export default function Admin() {
           console.error("Stats fetch failed:", statsData.error);
           errors.push("Stats API failed");
         }
+      } else if (statsResponse.status === 401 || statsResponse.status === 403) {
+        console.warn("Stats unauthorized; switching to safe mode");
+        loadMockData();
+        return;
       } else if (statsResponse.status === 503) {
         console.log("Database still connecting, will retry...");
         errors.push("Database connecting");
@@ -471,6 +475,10 @@ export default function Admin() {
           console.error("Users fetch failed:", usersData.error);
           errors.push("Users API failed");
         }
+      } else if (usersResponse.status === 401 || usersResponse.status === 403) {
+        console.warn("Users unauthorized; switching to safe mode");
+        loadMockData();
+        return;
       } else if (usersResponse.status === 503) {
         console.log("Database still connecting for users API, will retry...");
         errors.push("Database connecting");
@@ -506,6 +514,10 @@ export default function Admin() {
           console.error("Properties fetch failed:", propertiesData.error);
           errors.push("Properties API failed");
         }
+      } else if (propertiesResponse.status === 401 || propertiesResponse.status === 403) {
+        console.warn("Properties unauthorized; switching to safe mode");
+        loadMockData();
+        return;
       } else {
         console.error(
           "Properties response not ok:",
