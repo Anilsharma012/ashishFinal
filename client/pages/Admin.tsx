@@ -305,13 +305,15 @@ export default function Admin() {
           setLoading(false);
           setOfflineMode(true);
         }
-      } catch (error) {
-        console.error("⚠️ Connectivity test failed:", {
-          error: error.message || error,
-          name: error.name,
-          stack: error.stack,
-          cause: error.cause,
-        });
+      } catch (error: any) {
+        const detail = {
+          message: error?.message || String(error),
+          name: error?.name,
+          stack: typeof error?.stack === "string" ? error.stack.split("\n")[0] : undefined,
+          url: createApiUrl("admin/stats"),
+          type: typeof error,
+        };
+        console.error("⚠️ Connectivity test failed: " + JSON.stringify(detail));
 
         // Determine the type of error and respond accordingly
         if (error.name === "AbortError") {
