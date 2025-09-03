@@ -67,14 +67,15 @@ export default function OLXStyleHeader() {
             </div>
           </div>
 
-          {/* Location */}
+          {/* Notifications */}
           <button
-            onClick={handleLocationClick}
-            className="flex items-center space-x-1 text-white hover:bg-red-700 px-2 py-1 rounded-lg transition-colors"
+            onClick={() => (window.location.href = '/notifications')}
+            className="relative p-2 hover:bg-red-700 rounded-lg transition-colors text-white"
+            aria-label="Notifications"
           >
-            <MapPin className="h-4 w-4 text-white" />
-            <span className="text-sm font-medium">India</span>
-            <ChevronDown className="h-4 w-4 text-white" />
+            <Bell className="h-6 w-6" />
+            {/* Unread badge placeholder, can be wired to actual count */}
+            <span id="notif-badge" className="absolute -top-1 -right-1 bg-white text-[#C70000] text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden"></span>
           </button>
         </div>
 
