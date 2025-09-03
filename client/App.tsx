@@ -59,6 +59,7 @@ import Clients from "./pages/Clients";
 import Favorites from "./pages/Favorites";
 import RecentViews from "./pages/RecentViews";
 import Leads from "./pages/Leads";
+import Notifications from "./pages/Notifications";
 import NotFound from "./pages/NotFound";
 import FooterTest from "./pages/FooterTest";
 import FooterDebugPage from "./pages/FooterDebugPage";
@@ -176,6 +177,7 @@ function App() {
                   <Route path="/favorites" element={<Favorites />} />
                   <Route path="/recent-views" element={<RecentViews />} />
                   <Route path="/leads" element={<Leads />} />
+                  <Route path="/notifications" element={<Notifications />} />
                   {/* Content Pages */}
                   <Route path="/about-us" element={<ContentPage />} />
                   <Route path="/privacy-policy" element={<ContentPage />} />
