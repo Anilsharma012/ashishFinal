@@ -245,7 +245,7 @@ export default function EnhancedSellerDashboard() {
       totalInquiries,
       unreadNotifications,
       unreadMessages,
-      profileViews: Math.floor(Math.random() * 500) + 100, // Mock data
+      profileViews: 0,
       premiumListings: properties.filter((p) => p.isPremium).length,
     });
   };
