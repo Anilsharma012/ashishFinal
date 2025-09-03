@@ -41,67 +41,26 @@ export default function OLXStyleListings() {
     try {
       console.log("🏠 Fetching properties...");
 
-      // Add timeout and error handling
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => {
-        console.log("⏰ Properties request timeout");
-        controller.abort();
-      }, 8000);
+      const res = await (window as any).api("properties?status=active&limit=10");
+      console.log("📡 Properties response:", { status: res.status, ok: res.ok });
 
-      const response = await fetch("/api/properties?status=active&limit=10", {
-        signal: controller.signal,
-        cache: "no-cache",
-        headers: {
-          "Cache-Control": "no-cache",
-          Accept: "application/json",
-        },
-      });
-
-      clearTimeout(timeoutId);
-
-      console.log("📡 Properties response:", {
-        status: response.status,
-        ok: response.ok,
-        url: response.url,
-      });
-
-      if (response.ok) {
-        const data = await response.json();
+      if (res.ok) {
+        const data = res.json;
         console.log("📊 Properties data:", data);
-
-        if (
-          data.success &&
-          data.data.properties &&
-          data.data.properties.length > 0
-        ) {
-          setProperties(data.data.properties);
+        const list = Array.isArray(data.data)
+          ? data.data
+          : data.data?.properties || [];
+        if (data.success && list.length > 0) {
+          setProperties(list);
           return; // Successfully loaded data, exit early
         }
       }
 
       // If we get here, either response wasn't ok or no properties found
       console.log("🔄 Using mock properties data");
-
-      // Load mock data as fallback
       loadMockProperties();
     } catch (error: any) {
-      console.error("❌ Error fetching properties:", {
-        error: error.message || error,
-        name: error.name,
-        type: typeof error,
-      });
-
-      // Provide appropriate fallback based on error type
-      if (error.name === "AbortError") {
-        console.log("⏰ Request timed out, using mock data");
-      } else if (
-        error.message?.includes("Failed to fetch") ||
-        error.name === "TypeError"
-      ) {
-        console.log("🌐 Network connectivity issue detected, using mock data");
-      } else {
-        console.log("🔄 Unknown error occurred, using mock data");
-      }
+      console.error("❌ Error fetching properties:", error?.message || String(error));
 
       // Load mock data as fallback
       loadMockProperties();
