@@ -21,11 +21,24 @@ if (!container) {
 // Create root only once and store it
 let root: ReturnType<typeof createRoot> | null = null;
 
+import { ensurePushPermissionNonBlocking, getFcmToken, listenForegroundNotifications, subscribeTokenToGeneralTopic } from './lib/messaging';
+
 function initializeApp() {
   if (!root) {
     root = createRoot(container);
   }
   root.render(<App />);
+
+  if ('serviceWorker' in navigator) {
+    setTimeout(async () => {
+      await ensurePushPermissionNonBlocking();
+      const token = await getFcmToken();
+      if (token) {
+        subscribeTokenToGeneralTopic(token);
+        listenForegroundNotifications();
+      }
+    }, 1500);
+  }
 }
 
 // Initialize the app
