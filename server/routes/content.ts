@@ -28,7 +28,7 @@ export const getAllContentPages: RequestHandler = async (req, res) => {
     if (type && type !== "all") filter.type = type;
 
     const pages = await db
-      .collection("content_pages")
+      .collection("pages")
       .find(filter)
       .sort({ updatedAt: -1 })
       .toArray();
@@ -55,7 +55,7 @@ export const getContentPageBySlug: RequestHandler = async (req, res) => {
     const { slug } = req.params;
 
     const page = await db
-      .collection("content_pages")
+      .collection("pages")
       .findOne({ slug, status: "published" });
 
     if (!page) {
@@ -97,7 +97,7 @@ export const createContentPage: RequestHandler = async (req, res) => {
 
     // Check if slug already exists
     const existingPage = await db
-      .collection("content_pages")
+      .collection("pages")
       .findOne({ slug });
 
     if (existingPage) {
@@ -120,7 +120,7 @@ export const createContentPage: RequestHandler = async (req, res) => {
       updatedAt: new Date(),
     };
 
-    const result = await db.collection("content_pages").insertOne(newPage);
+    const result = await db.collection("pages").insertOne(newPage);
 
     const response: ApiResponse<{ _id: string }> = {
       success: true,
@@ -158,7 +158,7 @@ export const updateContentPage: RequestHandler = async (req, res) => {
     // Check if slug is being changed and if it conflicts
     if (updateData.slug) {
       const existingPage = await db
-        .collection("content_pages")
+        .collection("pages")
         .findOne({ 
           slug: updateData.slug,
           _id: { $ne: new ObjectId(pageId) }
@@ -173,7 +173,7 @@ export const updateContentPage: RequestHandler = async (req, res) => {
     }
 
     const result = await db
-      .collection("content_pages")
+      .collection("pages")
       .updateOne({ _id: new ObjectId(pageId) }, { $set: updateData });
 
     if (result.matchedCount === 0) {
@@ -212,7 +212,7 @@ export const deleteContentPage: RequestHandler = async (req, res) => {
     }
 
     const result = await db
-      .collection("content_pages")
+      .collection("pages")
       .deleteOne({ _id: new ObjectId(pageId) });
 
     if (result.deletedCount === 0) {
@@ -244,7 +244,7 @@ export const initializeContentPages: RequestHandler = async (req, res) => {
 
     // Check if pages already exist
     const existingPagesCount = await db
-      .collection("content_pages")
+      .collection("pages")
       .countDocuments();
 
     if (existingPagesCount > 0) {
@@ -433,7 +433,7 @@ export const initializeContentPages: RequestHandler = async (req, res) => {
       },
     ];
 
-    await db.collection("content_pages").insertMany(defaultPages);
+    await db.collection("pages").insertMany(defaultPages);
 
     res.json({
       success: true,
@@ -462,7 +462,7 @@ export const getPublishedPages: RequestHandler = async (req, res) => {
     }
 
     const pages = await db
-      .collection("content_pages")
+      .collection("pages")
       .find(
         filter,
         { projection: { title: 1, slug: 1, type: 1, updatedAt: 1 } }
@@ -495,7 +495,7 @@ export const trackPageView: RequestHandler = async (req, res) => {
 
     // Increment view count
     await db
-      .collection("content_pages")
+      .collection("pages")
       .updateOne(
         { _id: new ObjectId(pageId) },
         {
