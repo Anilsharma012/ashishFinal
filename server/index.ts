@@ -567,7 +567,7 @@ export function createServer() {
         dbError = error.message;
         try {
           // If database not initialized, try to connect
-          console.log("🔄 Database not initialized, attempting connection...");
+          console.log("�� Database not initialized, attempting connection...");
           const connection = await connectToDatabase();
           db = connection.db;
           await db.admin().ping();
@@ -689,7 +689,7 @@ export function createServer() {
   );
 
   // FCM topic subscribe (optional, requires Firebase admin env)
-  app.post('/api/notifications/subscribe', ( import('./routes/notifications-subscribe')).subscribeToTopic);
+  app.post('/api/notifications/subscribe', subscribeToTopic);
 
   // Dynamic ads.txt (configured via env ADSENSE_PUB_ID)
   app.get('/ads.txt', (req, res) => {
