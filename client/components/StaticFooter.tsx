@@ -180,7 +180,7 @@ export default function StaticFooter() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  to="/about"
+                  to="/p/about-us"
                   className="text-red-200 hover:text-white transition-colors duration-200 text-sm"
                 >
                   About Us
