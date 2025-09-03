@@ -49,6 +49,7 @@ interface AppSettings {
     enableNotifications: boolean;
     requirePropertyApproval: boolean;
     enableSellerVerification: boolean;
+    androidFlagSecure?: boolean;
   };
   email: {
     smtpHost: string;
@@ -93,6 +94,7 @@ export default function AdminSettings() {
       enableNotifications: true,
       requirePropertyApproval: true,
       enableSellerVerification: true,
+      androidFlagSecure: false,
     },
     email: {
       smtpHost: "",
