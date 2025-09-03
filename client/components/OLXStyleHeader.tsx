@@ -10,7 +10,7 @@ import {
 import { useAuth } from "../hooks/useAuth";
 import { ROHTAK_AREAS } from "@shared/types";
 import MenuDashboard from "./MenuDashboard";
-import { useUnreadCount } from "../hooks/useUnreadCount";
+import { useNotificationsUnread } from "../hooks/useNotificationsUnread";
 
 export default function OLXStyleHeader() {
   const { user, isAuthenticated, logout } = useAuth();
