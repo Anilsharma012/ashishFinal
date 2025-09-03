@@ -201,7 +201,7 @@ function App() {
                   <Route path="/footer-debug" element={<FooterDebugPage />} />
                   {/* Dynamic Pages from Admin */}
                   <Route path="/page/:slug" element={<DynamicPage />} />
-                  <Route path="/:slug" element={<ContentPage />} />
+                  <Route path="/p/:slug" element={<ContentPage />} />
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />
                 </Routes>
