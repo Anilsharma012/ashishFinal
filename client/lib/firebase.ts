@@ -26,21 +26,23 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-
-// Initialize Firebase Auth
-export const auth = getAuth(app);
-
-// Initialize Firestore
-export const db = getFirestore(app);
-
-// Initialize Analytics (only in browser environment)
-let analytics;
-if (typeof window !== "undefined") {
-  analytics = getAnalytics(app);
+// Initialize Firebase only if required env vars are present
+const isConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId);
+let app: any = null;
+let analytics: any = undefined;
+if (isConfigured) {
+  app = initializeApp(firebaseConfig);
+  if (typeof window !== "undefined") {
+    analytics = getAnalytics(app);
+  }
+} else {
+  console.warn("Firebase not configured: missing env vars. App will run without Firebase features.");
 }
 export { analytics };
+
+// Initialize Firebase Auth/Firestore conditionally
+export const auth: any = isConfigured ? getAuth(app) : null as any;
+export const db: any = isConfigured ? getFirestore(app) : null as any;
 
 // Google Auth Provider
 export const googleProvider = new GoogleAuthProvider();
@@ -61,6 +63,9 @@ export class PhoneAuthService {
           this.recaptchaVerifier.clear();
         }
 
+        if (!auth) {
+          return reject(new Error("Firebase not configured"));
+        }
         this.recaptchaVerifier = new RecaptchaVerifier(auth, containerId, {
           size: "normal",
           callback: () => {
@@ -195,6 +200,7 @@ export const signInWithGoogle = async (): Promise<{
   };
 }> => {
   try {
+    if (!auth) throw new Error("Firebase not configured");
     const result = await signInWithPopup(auth, googleProvider); // Chrome popup
     const user = result.user;
 
@@ -244,6 +250,7 @@ export const signInWithGoogle = async (): Promise<{
 // Sign out
 export const signOutUser = async (): Promise<void> => {
   try {
+    if (!auth) return;
     await signOut(auth);
     console.log("User signed out successfully");
   } catch (error) {
@@ -256,16 +263,17 @@ export const signOutUser = async (): Promise<void> => {
 export const onAuthStateChange = (
   callback: (user: FirebaseUser | null) => void,
 ) => {
+  if (!auth) return () => {};
   return onAuthStateChanged(auth, callback);
 };
 
 // Utility functions
 export const getCurrentUser = (): FirebaseUser | null => {
-  return auth.currentUser;
+  return auth ? auth.currentUser : null;
 };
 
 export const isUserSignedIn = (): boolean => {
-  return !!auth.currentUser;
+  return !!(auth && auth.currentUser);
 };
 
 export default app;
