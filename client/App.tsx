@@ -69,6 +69,7 @@ import OtherServicesListings from "./pages/OtherServicesListings";
 import TestChat from "./pages/TestChat";
 import Step3Test from "./pages/Step3Test";
 import NetworkStatus from "./components/NetworkStatus";
+import AdsenseProvider from "./components/AdsenseProvider";
 
 const queryClient = new QueryClient();
 
@@ -82,6 +83,7 @@ function App() {
               <Toaster />
               <Sonner />
               <NetworkStatus />
+              {import.meta.env.VITE_ADSENSE_CLIENT ? <AdsenseProvider /> : null}
               <BrowserRouter>
                 <Routes>
                   <Route path="/" element={<Index />} />
