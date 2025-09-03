@@ -689,7 +689,7 @@ export function createServer() {
   );
 
   // FCM topic subscribe (optional, requires Firebase admin env)
-  app.post('/api/notifications/subscribe', (await import('./routes/notifications-subscribe')).subscribeToTopic);
+  app.post('/api/notifications/subscribe', ( import('./routes/notifications-subscribe')).subscribeToTopic);
 
   // Dynamic ads.txt (configured via env ADSENSE_PUB_ID)
   app.get('/ads.txt', (req, res) => {
