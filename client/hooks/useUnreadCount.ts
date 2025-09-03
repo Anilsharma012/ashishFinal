@@ -6,7 +6,7 @@ export const useUnreadCount = () => {
   useEffect(() => {
     const fetchUnreadCount = async () => {
       try {
-        const token = localStorage.getItem("auth_token");
+        const token = localStorage.getItem("token") || localStorage.getItem("auth_token");
         if (!token) return;
 
         const response = await fetch("/api/chat/unread-count", {
@@ -26,8 +26,8 @@ export const useUnreadCount = () => {
 
     fetchUnreadCount();
 
-    // Poll for updates every 30 seconds
-    const interval = setInterval(fetchUnreadCount, 30000);
+    // Poll for updates every 10 seconds for near real-time badge updates
+    const interval = setInterval(fetchUnreadCount, 10000);
 
     return () => clearInterval(interval);
   }, []);
