@@ -395,7 +395,22 @@ export const sendOTP: RequestHandler = async (req, res) => {
       expiresAt: new Date(Date.now() + 10 * 60 * 1000),
     });
 
-    // TODO: Agar fallback use kar rahe ho to yahan kisi Indian SMS gateway se bhejo (MSG91/Textlocal etc.)
+    // Try emailing OTP as well when email is known
+    try {
+      const toEmail = req.body.email || (await db.collection('users').findOne({ phone }, { projection: { email: 1 } }))?.email;
+      if (toEmail) {
+        const { sendEmail } = await import('../utils/mailer');
+        await sendEmail(
+          toEmail,
+          'Your OTP Code - dalon',
+          `<p>Your OTP is <strong>${otp}</strong>. It is valid for 10 minutes.</p>`
+        );
+      }
+    } catch (e) {
+      console.warn('OTP email send failed (non-fatal)');
+    }
+
+    // TODO: integrate SMS gateway (MSG91/Textlocal etc.) here
     console.log(`OTP (fallback) for ${phone}: ${otp}`);
 
     return res.json({ success: true, data: { message: "OTP sent successfully" } });
@@ -580,5 +595,3 @@ function toE164(phone: string) {
   if (digits.startsWith("91") && digits.length === 12) return `+${digits}`;
   return phone.startsWith("+") ? phone : `+${digits}`;
 }
-
-
