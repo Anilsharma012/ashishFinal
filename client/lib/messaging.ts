@@ -35,6 +35,10 @@ export async function getFcmToken(): Promise<string | null> {
   if (!messaging) initMessaging();
   if (!messaging) return null;
   try {
+    if (!VAPID_KEY) {
+      console.warn('FCM VAPID key missing; skipping push registration');
+      return null;
+    }
     const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
     const token = await getToken(messaging, {
       vapidKey: VAPID_KEY,
