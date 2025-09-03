@@ -196,7 +196,7 @@ export default function StaticFooter() {
               </li>
               <li>
                 <Link
-                  to="/privacy"
+                  to="/p/privacy-policy"
                   className="text-red-200 hover:text-white transition-colors duration-200 text-sm"
                 >
                   Privacy Policy
@@ -204,10 +204,10 @@ export default function StaticFooter() {
               </li>
               <li>
                 <Link
-                  to="/terms"
+                  to="/p/terms-conditions"
                   className="text-red-200 hover:text-white transition-colors duration-200 text-sm"
                 >
-                  Terms of Service
+                  Terms & Conditions
                 </Link>
               </li>
               <li>
